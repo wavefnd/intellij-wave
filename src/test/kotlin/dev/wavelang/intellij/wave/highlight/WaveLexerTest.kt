@@ -1,0 +1,62 @@
+package dev.wavelang.intellij.wave.highlight
+
+import com.intellij.psi.TokenType
+import com.intellij.psi.tree.IElementType
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WaveLexerTest {
+
+    private data class LexedToken(val type: IElementType, val text: String)
+
+    private fun lexAll(source: String): List<LexedToken> {
+        val lexer = WaveLexer()
+        lexer.start(source, 0, source.length, 0)
+
+        val out = mutableListOf<LexedToken>()
+        while (true) {
+            val type = lexer.tokenType ?: break
+            val text = source.substring(lexer.tokenStart, lexer.tokenEnd)
+            out += LexedToken(type, text)
+            lexer.advance()
+        }
+        return out
+    }
+
+    @Test
+    fun attributeLineIsLexedAsMetadataToken() {
+        val source = "#[target(os=\"linux\")]\nfun main() {}"
+        val tokens = lexAll(source)
+
+        assertEquals(WaveTokens.ATTRIBUTE, tokens.first().type)
+        assertEquals("#[target(os=\"linux\")]", tokens.first().text)
+    }
+
+    @Test
+    fun builtinAndContextualTypesAreHighlightedAsType() {
+        val source = "var a: bool = true; var b: void = null; var p: ptr<i32>; var arr: array<u8, 4>;"
+        val tokens = lexAll(source)
+            .filter { it.type != TokenType.WHITE_SPACE }
+
+        val byText = tokens.groupBy { it.text }
+
+        assertTrue(byText["bool"]?.any { it.type == WaveTokens.TYPE } == true)
+        assertTrue(byText["void"]?.any { it.type == WaveTokens.TYPE } == true)
+        assertTrue(byText["ptr"]?.any { it.type == WaveTokens.TYPE } == true)
+        assertTrue(byText["array"]?.any { it.type == WaveTokens.TYPE } == true)
+        assertTrue(byText["true"]?.any { it.type == WaveTokens.BOOL } == true)
+        assertTrue(byText["null"]?.any { it.type == WaveTokens.NULL } == true)
+    }
+
+    @Test
+    fun trailingDotFloatIsSingleNumberToken() {
+        val source = "var x: f64 = 1.;"
+        val tokens = lexAll(source)
+            .filter { it.type != TokenType.WHITE_SPACE }
+
+        assertTrue(tokens.any { it.text == "1." && it.type == WaveTokens.NUMBER })
+        assertFalse(tokens.any { it.text == "." && it.type == WaveTokens.DOT })
+    }
+}
