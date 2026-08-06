@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 - 2026-08-06
+
+- Added `wave-agape` Language Server Protocol integration.
+- Added diagnostics, completion, hover, navigation, references, document and
+  workspace symbols, highlights, and signature help through the IntelliJ LSP
+  platform.
+- Added bundled Linux, Windows, and macOS language servers with PATH and
+  `WAVE_AGAPE_PATH` fallback support.
+- Added tag-driven JetBrains Marketplace packaging and publishing automation.
+
 ## 0.1.0 - 2026-03-31
 
 - Reduced plugin scope to:

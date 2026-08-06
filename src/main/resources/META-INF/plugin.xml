@@ -5,6 +5,8 @@
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lang</depends>
+    <depends>com.intellij.modules.lsp</depends>
+    <depends>com.intellij.modules.ultimate</depends>
 
     <extensions defaultExtensionNs="com.intellij">
 
@@ -50,5 +52,7 @@
                 implementationClass="dev.wavelang.intellij.wave.ld.LinkerScriptSyntaxHighlighterFactory"/>
 
         <newProjectWizard.languageGenerator implementation="dev.wavelang.intellij.wave.project.WaveNewProjectWizard"/>
+        <platform.lsp.serverSupportProvider
+                implementation="dev.wavelang.intellij.wave.lsp.WaveLspServerSupportProvider"/>
     </extensions>
 </idea-plugin>
