@@ -59,4 +59,13 @@ class WaveLexerTest {
         assertTrue(tokens.any { it.text == "1." && it.type == WaveTokens.NUMBER })
         assertFalse(tokens.any { it.text == "." && it.type == WaveTokens.DOT })
     }
+
+    @Test
+    fun importKeepsKeywordAndPathStringTokens() {
+        val tokens = lexAll("import(\"std::io::format\");")
+            .filter { it.type != TokenType.WHITE_SPACE }
+
+        assertEquals(WaveTokens.KEYWORD, tokens.first { it.text == "import" }.type)
+        assertEquals(WaveTokens.STRING, tokens.first { it.text == "\"std::io::format\"" }.type)
+    }
 }

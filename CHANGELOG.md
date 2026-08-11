@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 - 2026-08-11
+
+- Updated bundled language-server builds to `wave-agape` v0.2.0.
+- Added import syntax regression coverage; local import links, diagnostics, and
+  navigation are supplied by the shared server.
+- Reused already extracted bundled servers so multiple projects do not try to
+  overwrite a running executable on Windows.
+- Fixed the repository URL used by plugin metadata.
+- Added `std::` and external-package import completion, Ctrl+click navigation,
+  and recursive imported-symbol discovery through wave-agape.
+
 ## 0.2.0 - 2026-08-06
 
 - Added `wave-agape` Language Server Protocol integration.

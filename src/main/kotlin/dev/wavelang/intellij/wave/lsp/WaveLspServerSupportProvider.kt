@@ -40,6 +40,7 @@ private class WaveLspServerDescriptor(
 }
 
 private object BundledWaveAgape {
+    @Synchronized
     fun resolve(): String? = runCatching {
         val platform = platformName()
         val architecture = architectureName()
@@ -58,8 +59,12 @@ private object BundledWaveAgape {
             executable,
         )
         Files.createDirectories(destination.parent)
-        input.use {
-            Files.copy(it, destination, StandardCopyOption.REPLACE_EXISTING)
+        if (!Files.isRegularFile(destination) || Files.size(destination) == 0L) {
+            input.use {
+                Files.copy(it, destination, StandardCopyOption.REPLACE_EXISTING)
+            }
+        } else {
+            input.close()
         }
         if (platform != "win32" && !destination.toFile().setExecutable(true)) {
             return null

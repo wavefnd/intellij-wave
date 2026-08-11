@@ -9,6 +9,10 @@ Current scope:
 - Wave New Project generator (Basic template)
 - `wave-agape` LSP integration for diagnostics, completion, navigation,
   references, symbols, signature help, and rename-capable IDE versions
+- Clickable local imports with missing-target diagnostics through
+  `wave-agape` v0.2.0
+- Ctrl+click, completion, and imported-symbol navigation for `std::` and
+  external package modules
 <!-- Plugin description end -->
 
 ## Development
@@ -38,9 +42,14 @@ Pushing a version tag such as `v0.2.0` runs
 servers, uploads the plugin ZIP as an Actions artifact, and publishes it to the
 JetBrains Marketplace when the `PUBLISH_TOKEN` repository secret is set.
 
-The language-server source defaults to `wavefnd/wave-agape` at `master`. Set
+The language-server source defaults to `wavefnd/wave-agape` at `v0.2.0`. Set
 the `WAVE_AGAPE_REPOSITORY` and `WAVE_AGAPE_REF` repository variables to use a
 different repository or a pinned tag/commit.
+
+Import resolution follows `wavec`. Standard-library imports use
+`~/.wave/lib/wave/std` (or `WAVE_STDLIB_PATH`), and external package imports
+search the project's `.vex/dep` directory plus roots in `WAVE_DEP_ROOTS`.
+`WAVE_DEP_ROOTS` uses the operating system's normal path-list separator.
 
 ## License
 
