@@ -12,6 +12,7 @@ class WaveSyntaxHighlighter : SyntaxHighlighterBase() {
 
     override fun getTokenHighlights(tokenType: IElementType): Array<TextAttributesKey> = when (tokenType) {
         WaveTokens.KEYWORD -> pack(KEYWORD)
+        WaveTokens.DEPRECATED -> pack(DEPRECATED)
         WaveTokens.TYPE -> pack(TYPE)
         WaveTokens.BOOL, WaveTokens.NULL -> pack(LITERAL_KEYWORD)
         WaveTokens.IDENT -> pack(IDENT)
@@ -40,6 +41,8 @@ class WaveSyntaxHighlighter : SyntaxHighlighterBase() {
     companion object {
         val KEYWORD: TextAttributesKey =
             TextAttributesKey.createTextAttributesKey("WAVE_KEYWORD", DefaultLanguageHighlighterColors.KEYWORD)
+        val DEPRECATED: TextAttributesKey =
+            TextAttributesKey.createTextAttributesKey("WAVE_DEPRECATED", HighlighterColors.BAD_CHARACTER)
         val TYPE: TextAttributesKey =
             TextAttributesKey.createTextAttributesKey("WAVE_TYPE", DefaultLanguageHighlighterColors.CLASS_NAME)
         val LITERAL_KEYWORD: TextAttributesKey =

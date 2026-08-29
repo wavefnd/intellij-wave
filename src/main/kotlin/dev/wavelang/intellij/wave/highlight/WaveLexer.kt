@@ -14,11 +14,13 @@ class WaveLexer : LexerBase() {
     private var tokenType: IElementType? = null
 
     private val keywords = setOf(
-        "fun", "extern", "type", "enum", "static", "var", "deref", "let", "mut", "const",
+        "fun", "extern", "export", "pub", "type", "enum", "variant", "static", "var", "deref", "const",
         "if", "else", "proto", "struct", "while", "for", "module", "class",
         "in", "out", "clobber", "is", "as", "asm", "xnand", "import", "return",
         "continue", "print", "input", "println", "match", "break",
     )
+
+    private val removedDeclarationKeywords = setOf("let", "mut")
 
     private val builtinTypeKeywords = setOf(
         "void", "bool", "char", "byte", "str"
@@ -287,6 +289,7 @@ class WaveLexer : LexerBase() {
             text == "null" -> WaveTokens.NULL
             builtinTypeKeywords.contains(text) -> WaveTokens.TYPE
             typeKeywords.contains(text) -> WaveTokens.TYPE
+            removedDeclarationKeywords.contains(text) -> WaveTokens.DEPRECATED
             keywords.contains(text) -> WaveTokens.KEYWORD
             else -> WaveTokens.IDENT
         }

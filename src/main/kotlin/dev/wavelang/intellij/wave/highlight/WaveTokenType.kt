@@ -7,6 +7,7 @@ open class WaveTokenType(debugName: String) : IElementType(debugName, WaveLangua
 
 object WaveTokens {
     val KEYWORD = WaveTokenType("KEYWORD")
+    val DEPRECATED = WaveTokenType("DEPRECATED")
     val TYPE = WaveTokenType("TYPE")
     val BOOL = WaveTokenType("BOOL")
     val NULL = WaveTokenType("NULL")

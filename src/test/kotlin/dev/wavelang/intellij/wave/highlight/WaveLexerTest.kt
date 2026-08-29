@@ -68,4 +68,22 @@ class WaveLexerTest {
         assertEquals(WaveTokens.KEYWORD, tokens.first { it.text == "import" }.type)
         assertEquals(WaveTokens.STRING, tokens.first { it.text == "\"std::io::format\"" }.type)
     }
+
+    @Test
+    fun currentModuleKeywordsAndRemovedDeclarationsAreDistinct() {
+        val tokens = lexAll("pub variant Result<T, E> { Ok(T), Err(E) } let mut")
+            .filter { it.type != TokenType.WHITE_SPACE }
+
+        assertEquals(WaveTokens.KEYWORD, tokens.first { it.text == "pub" }.type)
+        assertEquals(WaveTokens.KEYWORD, tokens.first { it.text == "variant" }.type)
+        assertEquals(WaveTokens.DEPRECATED, tokens.first { it.text == "let" }.type)
+        assertEquals(WaveTokens.DEPRECATED, tokens.first { it.text == "mut" }.type)
+    }
+
+    @Test
+    fun selectivePublicImportAndSystemAbiHaveNoBadCharacters() {
+        val source = "pub import(\"std::sys::windows::fs\")::{open, close,}; extern(system, \"CreateFileW\") fun open();"
+        val tokens = lexAll(source)
+        assertFalse(tokens.any { it.type == TokenType.BAD_CHARACTER })
+    }
 }

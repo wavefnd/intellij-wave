@@ -48,6 +48,10 @@ dependencies {
 }
 
 intellijPlatform {
+    // The plugin exposes no Settings configurable. Avoid starting a full IDE
+    // just to generate an empty searchable-options index during CI packaging.
+    buildSearchableOptions = false
+
     pluginConfiguration {
         name = providers.gradleProperty("pluginName")
         version = providers.gradleProperty("pluginVersion")
